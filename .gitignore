@@ -29,14 +29,8 @@ ENV/
 env/
 .venv/
 
-# Firebase
-servicekey.json
-*.json
-
-# ML Models
-*.h5
-*.pkl
-*.joblib
+#logs
+.logs
 
 # IDE
 .vscode/
