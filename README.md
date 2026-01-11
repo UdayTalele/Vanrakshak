@@ -1,30 +1,5 @@
-# 🛡️ Vanrakshak - AI-Powered Gunshot Detection System
-
-[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://python.org)
-[![React](https://img.shields.io/badge/React-18.2.0-61DAFB.svg)](https://reactjs.org)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.18.0-FF6F00.svg)](https://tensorflow.org)
-[![Firebase](https://img.shields.io/badge/Firebase-Realtime%20DB-FFCA28.svg)](https://firebase.google.com)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
 > **Vanrakshak** (Sanskrit: वनरक्षक - "Forest Guardian") is an intelligent, real-time gunshot detection and alert system that combines machine learning, IoT architecture, and modern web technologies to provide automated security monitoring.
 
-## 📋 Table of Contents
-
-- [🎯 Project Overview](#-project-overview)
-- [💡 Project Idea](#-project-idea)
-- [🏗️ Use Cases](#️-use-cases)
-- [✨ Key Features](#-key-features)
-- [🔧 Technologies Used](#-technologies-used)
-- [🏛️ System Architecture](#️-system-architecture)
-- [⚡ Advantages](#-advantages)
-- [🚀 Quick Start](#-quick-start)
-- [📦 Installation](#-installation)
-- [🔧 Configuration](#-configuration)
-- [📱 Usage](#-usage)
-- [🗺️ Dashboard Features](#️-dashboard-features)
-- [🔬 Technical Details](#-technical-details)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
 
 ## 🎯 Project Overview
 
@@ -168,35 +143,6 @@ Vanrakshak addresses these challenges through:
 5. **Dashboard Update**: Real-time UI refresh
 6. **Alert Distribution**: Multi-device notification
 
-### **Firebase Database Structure**
-```json
-{
-  "alerts": {
-    "alert_id": {
-      "device_id": "abc123",
-      "device_name": "Vanrakshak-Building1",
-      "event_type": "gun_shot",
-      "confidence": 0.93,
-      "timestamp": "2024-01-10T18:30:00Z",
-      "location": {
-        "latitude": 19.0760,
-        "longitude": 72.8777,
-        "accuracy_meters": 10
-      },
-      "status": "unresolved",
-      "priority": "high"
-    }
-  },
-  "devices": {
-    "device_id": {
-      "name": "Vanrakshak-Building1",
-      "status": "online",
-      "last_seen": "2024-01-10T18:30:00Z",
-      "platform": "Windows",
-      "confidence_threshold": 0.6
-    }
-  }
-}
 ```
 
 ## ⚡ Advantages
@@ -243,12 +189,11 @@ Vanrakshak addresses these challenges through:
 ### **1-Minute Setup**
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/vanrakshak.git
+git clone https://github.com/UdayTalele/Vanrakshak.git
 cd vanrakshak
 
 # Setup backend
 pip install -r requirements.txt
-# Add your servicekey.json file
 
 # Setup frontend
 cd vanrakshak
@@ -277,12 +222,6 @@ npm start
    pip install -r requirements.txt
    ```
 
-3. **Firebase Configuration**
-   - Create Firebase project at [Firebase Console](https://console.firebase.google.com/)
-   - Enable Realtime Database
-   - Download service account key as `servicekey.json`
-   - Place in project root directory
-
 ### **Frontend Setup**
 
 1. **Install Node Dependencies**
@@ -291,9 +230,6 @@ npm start
    npm install
    ```
 
-2. **Configure Firebase**
-   - Update Firebase config in `src/App.js`
-   - Ensure database URL matches your project
 
 ### **System Requirements**
 
@@ -316,12 +252,6 @@ DURATION = 4                # Audio window (seconds)
 HEARTBEAT_INTERVAL = 30     # Status update frequency
 ```
 
-### **Firebase Settings**
-```python
-# Update with your Firebase project
-FIREBASE_DB_URL = "https://your-project-default-rtdb.firebaseio.com"
-```
-
 ### **Location Services**
 - **Windows**: Enable location services in Privacy settings
 - **Fallback**: System uses Mumbai coordinates if GPS unavailable
@@ -337,152 +267,3 @@ vanrakshakvenv\Scripts\activate
 # Run detection engine
 python main.py
 ```
-
-**Expected Output:**
-```
-✅ Firebase Connected Successfully.
-📱 Device registered: Vanrakshak-YourPC (abc12345)
-🎤 Vanrakshak Detection System Started
-🎯 TARGETS: 'gun_shot' & 'probable_gunshot'
-⏱️ Listening... Press Ctrl+C to stop.
-
-🔍 Detected: no_gunshot       (Confidence: 45.2%)
-🚨 GUN_SHOT DETECTED! [Conf: 93.04%]
-📍 Fetching location...
-✅ Location: 19.9655, 73.7654 (Acc: 132.0m)
-🚀 Alert sent to Firebase! ID: -Oictu98wKnTm2tuzG8w
-```
-
-### **Accessing the Dashboard**
-```bash
-# Start React development server
-npm start
-```
-- **URL**: http://localhost:3000
-- **Features**: Real-time alerts, interactive maps, device status
-- **Mobile**: Responsive design for all screen sizes
-
-### **Testing the System**
-1. **Audio Test**: Play gunshot sounds from mobile device
-2. **Volume**: Ensure adequate audio levels
-3. **Distance**: Position audio source near microphone
-4. **Verification**: Check dashboard for real-time updates
-
-## 🗺️ Dashboard Features
-
-### **📊 Statistics Overview**
-- **Total Alerts**: Cumulative incident count
-- **Active Devices**: Online detection systems
-- **Unresolved Alerts**: Pending incidents
-
-### **🗺️ Interactive Map**
-- **Real-time Markers**: Live incident locations
-- **Color Coding**: Red (gunshot), Yellow (probable)
-- **Popup Details**: Incident information on click
-- **Auto-centering**: Focus on latest alerts
-
-### **📋 Alert Management**
-- **Live Feed**: Real-time alert stream
-- **Status Updates**: Mark incidents as resolved
-- **Filtering**: Sort by priority, time, device
-- **Export**: Download incident reports
-
-### **📱 Device Monitoring**
-- **Status Indicators**: Online/offline status
-- **Last Seen**: Connection timestamps
-- **Platform Info**: Device specifications
-- **Configuration**: Remote parameter adjustment
-
-## 🔬 Technical Details
-
-### **Machine Learning Model**
-- **Architecture**: Convolutional Neural Network
-- **Training Data**: UrbanSound8K dataset
-- **Features**: Mel-frequency spectrograms
-- **Classes**: 10 audio categories including gunshots
-- **Accuracy**: ~85% on test data
-
-### **Audio Processing Pipeline**
-1. **Capture**: 4-second audio windows at 22.05kHz
-2. **Preprocessing**: Normalization and noise reduction
-3. **Feature Extraction**: Mel-spectrogram generation
-4. **Classification**: CNN-based prediction
-5. **Post-processing**: Confidence thresholding
-
-### **Real-time Architecture**
-- **Firebase Listeners**: Automatic data synchronization
-- **WebSocket Alternative**: Real-time updates without polling
-- **Offline Support**: Local caching and sync on reconnection
-- **Scalability**: Horizontal scaling support
-
-### **Security Considerations**
-- **Data Encryption**: TLS/SSL for all communications
-- **Access Control**: Firebase security rules
-- **Privacy**: Local audio processing, no cloud storage
-- **Audit Logging**: Complete activity tracking
-
-## 🤝 Contributing
-
-We welcome contributions to improve Vanrakshak! Here's how you can help:
-
-### **Development Setup**
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
-
-### **Areas for Contribution**
-- **Model Improvement**: Better gunshot detection algorithms
-- **UI/UX Enhancement**: Dashboard design improvements
-- **Platform Support**: Linux/Mac compatibility
-- **Documentation**: Tutorials and guides
-- **Testing**: Unit tests and integration tests
-
-### **Code Standards**
-- **Python**: Follow PEP 8 style guidelines
-- **JavaScript**: Use ESLint configuration
-- **Documentation**: Comprehensive code comments
-- **Testing**: Include unit tests for new features
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-### **MIT License Summary**
-- ✅ Commercial use allowed
-- ✅ Modification allowed
-- ✅ Distribution allowed
-- ✅ Private use allowed
-- ❌ No warranty provided
-- ❌ No liability assumed
-
----
-
-## 🙏 Acknowledgments
-
-- **TensorFlow Team**: Machine learning framework
-- **Firebase Team**: Real-time database services
-- **OpenStreetMap**: Mapping data and services
-- **React Community**: Frontend framework and ecosystem
-- **UrbanSound8K**: Audio dataset for model training
-
-## 📞 Support & Contact
-
-- **Issues**: [GitHub Issues](https://github.com/yourusername/vanrakshak/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/vanrakshak/discussions)
-- **Email**: support@vanrakshak.com
-- **Documentation**: [Wiki](https://github.com/yourusername/vanrakshak/wiki)
-
----
-
-<div align="center">
-
-**🛡️ Vanrakshak - Protecting Communities Through AI 🛡️**
-
-*Made with ❤️ for a safer world*
-
-[![GitHub stars](https://img.shields.io/github/stars/yourusername/vanrakshak?style=social)](https://github.com/yourusername/vanrakshak/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/yourusername/vanrakshak?style=social)](https://github.com/yourusername/vanrakshak/network)
-
-</div>
