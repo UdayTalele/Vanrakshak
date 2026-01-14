@@ -2,11 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { database } from '../firebase';
 import { ref, onValue, update, remove } from 'firebase/database';
 import { Filter, CheckCircle, Trash2 } from 'lucide-react';
+import ConfirmModal from '../components/ConfirmModal';
 import './AlertManagement.css';
 
 const AlertManagement = () => {
   const [alerts, setAlerts] = useState([]);
   const [filter, setFilter] = useState('all');
+  const [modalOpen, setModalOpen] = useState(false);
+  const [alertToDelete, setAlertToDelete] = useState(null);
 
   useEffect(() => {
     const alertsRef = ref(database, 'alerts');
@@ -27,11 +30,23 @@ const AlertManagement = () => {
     update(alertRef, { status: newStatus });
   };
 
-  const deleteAlert = (alertId) => {
-    if (window.confirm('Delete this alert?')) {
-      const alertRef = ref(database, `alerts/${alertId}`);
+  const handleDeleteClick = (alert) => {
+    setAlertToDelete(alert);
+    setModalOpen(true);
+  };
+
+  const confirmDelete = () => {
+    if (alertToDelete) {
+      const alertRef = ref(database, `alerts/${alertToDelete.id}`);
       remove(alertRef);
+      setModalOpen(false);
+      setAlertToDelete(null);
     }
+  };
+
+  const cancelDelete = () => {
+    setModalOpen(false);
+    setAlertToDelete(null);
   };
 
   const filteredAlerts = filter === 'all' 
@@ -127,7 +142,7 @@ const AlertManagement = () => {
                   {alert.status === 'resolved' && (
                     <button 
                       className="action-btn delete-btn"
-                      onClick={() => deleteAlert(alert.id)}
+                      onClick={() => handleDeleteClick(alert)}
                     >
                       <Trash2 size={14} />
                       Delete
@@ -139,6 +154,14 @@ const AlertManagement = () => {
           </tbody>
         </table>
       </div>
+
+      <ConfirmModal
+        isOpen={modalOpen}
+        onClose={cancelDelete}
+        onConfirm={confirmDelete}
+        title="Delete Alert?"
+        message={`Are you sure you want to permanently delete this ${alertToDelete?.event_type?.replace('_', ' ')} alert? This action cannot be undone.`}
+      />
     </div>
   );
 };
