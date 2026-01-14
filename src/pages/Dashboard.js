@@ -34,6 +34,7 @@ const Dashboard = () => {
   const [selectedAlert, setSelectedAlert] = useState(null);
   const [mapCenter, setMapCenter] = useState([19.0760, 72.8777]);
   const [mapZoom, setMapZoom] = useState(13);
+  const [darkMap, setDarkMap] = useState(true);
 
   useEffect(() => {
     const alertsRef = ref(database, 'alerts');
@@ -112,13 +113,36 @@ const Dashboard = () => {
             </svg>
             LIVE LOCATION MAP
           </div>
+          <button 
+            onClick={() => setDarkMap(!darkMap)}
+            style={{
+              position: 'absolute',
+              top: '16px',
+              right: '16px',
+              zIndex: 1000,
+              padding: '8px 16px',
+              background: 'rgba(11, 29, 26, 0.8)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(16, 185, 129, 0.3)',
+              borderRadius: '8px',
+              color: '#10b981',
+              fontSize: '13px',
+              fontWeight: '600',
+              cursor: 'pointer'
+            }}
+          >
+            {darkMap ? '☀️ Light' : '🌙 Dark'}
+          </button>
           <MapContainer 
             center={mapCenter}
             zoom={mapZoom}
             className="map-container-new"
           >
             <TileLayer
-              url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+              url={darkMap 
+                ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              }
               attribution='&copy; OpenStreetMap'
             />
             <MapController center={mapCenter} zoom={mapZoom} />
