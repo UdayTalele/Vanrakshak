@@ -7,19 +7,32 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-  background-image: 
-    radial-gradient(circle at 25px 25px, rgba(255,255,255,0.3) 2px, transparent 0),
-    radial-gradient(circle at 75px 75px, rgba(255,255,255,0.3) 2px, transparent 0);
-  background-size: 100px 100px;
+  background: #050a09;
   min-height: 100vh;
-  color: #1e293b;
+  color: #e2e8f0;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2560');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  opacity: 0.15;
+  z-index: -1;
 }
 
 .App {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
 }
 
 /* Header */
@@ -90,10 +103,10 @@ body {
 /* Main Content */
 .main-content {
   flex: 1;
-  max-width: 1200px;
-  margin: 0 auto;
+  margin-left: 260px;
   padding: 2rem;
-  width: 100%;
+  width: calc(100% - 260px);
+  min-height: 100vh;
 }
 
 /* Stats Section */

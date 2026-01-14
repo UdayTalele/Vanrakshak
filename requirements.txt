@@ -12,13 +12,3 @@ winsdk==1.0.0b10
 
 # Additional Dependencies
 requests==2.31.0
-
-# Python Standard Library Extensions (if needed)
-# These are usually included with Python but may need explicit installation in some environments
-uuid  # Usually built-in
-platform  # Usually built-in
-threading  # Usually built-in
-asyncio  # Usually built-in
-time  # Usually built-in
-os  # Usually built-in
-datetime  # Usually built-in
