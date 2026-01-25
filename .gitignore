@@ -1,52 +1,14 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-PIPFILE.lock
-
-# Virtual Environment
 vanrakshakvenv/
-venv/
-ENV/
+
+#Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
 env/
+venv/
 .venv/
-
-#logs
-.logs
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
 
 # dependencies
 /node_modules
@@ -55,6 +17,13 @@ Thumbs.db
 
 # testing
 /coverage
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
 
 # production
 /build
