@@ -1,5 +1,27 @@
 vanrakshakvenv/
 
+# credentials and secrets
+servicekey.json
+*servicekey*.json
+*service-account*.json
+*service_account*.json
+*firebase-adminsdk*.json
+*firebase*credential*.json
+*firebase*credentials*.json
+*credential*.json
+*credentials*.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+secrets/
+.secrets/
+
 #Python
 __pycache__/
 *.pyc
