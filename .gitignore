@@ -42,6 +42,7 @@ venv/
 
 # Logs
 *.log
+*.log.*
 
 # IDE
 .vscode/
